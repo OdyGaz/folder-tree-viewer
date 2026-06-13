@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <title>Folder Tree Viewer Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <h1>Folder Structure Viewer</h1>
+        
+        <!-- Κύρια Κουμπιά -->
+        <div class="controls-main">
+            <button id="select-folder-btn" class="primary-btn">Επιλογή Φακέλου</button>
+            <button id="copy-tree-btn" disabled>Αντιγραφή Δέντρου</button>
+            <button id="export-png-btn" disabled>Εξαγωγή ως PNG</button>
+        </div>
+
+        <!-- Επιλογές Φιλτραρίσματος (Νέο) -->
+        <div class="options-panel">
+            <h3>Ρυθμίσεις Δέντρου</h3>
+            <div class="options-grid">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="opt-ignore-common" checked>
+                    Παράλειψη κοινών φακέλων (node_modules, .git)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="opt-only-folders">
+                    Εμφάνιση μόνο φακέλων (χωρίς αρχεία)
+                </label>
+                <label class="input-label">
+                    Μέγιστο βάθος ανάγνωσης:
+                    <input type="number" id="opt-max-depth" min="1" placeholder="Άπειρο" style="width: 80px;">
+                </label>
+            </div>
+        </div>
+        
+        <p id="selected-folder-path">Δεν έχει επιλεγεί φάκελος.</p>
+        <p id="status-message" class="status-message"></p>
+        
+        <h2>Δομή Αρχείων:</h2>
+        <pre id="folder-tree-output"></pre>
+    </div>
+
+    <script src="js/html2canvas.min.js"></script> 
+    <script src="renderer.js"></script>
+</body>
+</html>

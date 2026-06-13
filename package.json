@@ -1,0 +1,17 @@
+{
+  "name": "my-folder-tree-app",
+  "version": "1.0.0",
+  "description": "An app to display folder structure.",
+  "main": "main.js",
+  "author": "Your Name",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "html2canvas": "^1.4.1"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
